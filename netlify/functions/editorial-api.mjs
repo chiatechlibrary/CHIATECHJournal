@@ -27,7 +27,7 @@ function upstreamUrl() {
   return value;
 }
 
-async function forwardToUpstream(url, requestOptions) {
+async function forwardToUpstream(url, requestOptions, publicAction = '') {
   let result;
   try {
     result = await fetch(url, requestOptions);
@@ -60,6 +60,11 @@ async function forwardToUpstream(url, requestOptions) {
     console.error('CHIATECH editorial relay received an invalid JSON object');
     return upstreamFailure('upstream-invalid-payload');
   }
+  if (publicAction === 'profile' && payload.profile && typeof payload.profile === 'object') {
+    payload.profile = Object.fromEntries(
+      Object.entries(payload.profile).filter(([key]) => !key.startsWith('managingEditor'))
+    );
+  }
   return response(200, payload);
 }
 
@@ -77,7 +82,7 @@ export async function handler(event) {
     Object.entries(event.queryStringParameters || {}).forEach(([key, value]) => {
       if (value !== undefined && value !== null) url.searchParams.set(key, String(value));
     });
-    return forwardToUpstream(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(12000) });
+    return forwardToUpstream(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(12000) }, url.searchParams.get('action'));
   }
 
   const body = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : String(event.body || '');

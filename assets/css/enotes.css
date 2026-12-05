@@ -1,0 +1,12 @@
+.notes-shell { max-width: 74rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem; }
+.notes-shell nav { font-size: .9rem; margin-bottom: 1.5rem; }
+.notes-shell h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.08; margin-bottom: 1rem; }
+.notes-shell article { max-width: 48rem; }
+.notes-shell article h2 { margin-top: 2rem; }
+.notes-shell p { margin: .8rem 0; }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.notes-grid section, .notes-shell figure { border: 1px solid #cdd6e6; background: #f5f8fd; border-radius: .75rem; padding: 1rem; }
+.notes-shell figure { margin: 1.25rem 0; }
+.notes-shell figure img, .notes-shell figure svg { display: block; width: 100%; max-width: 32rem; height: auto; margin: auto; }
+.notes-shell figcaption { color: #354362; margin-top: .75rem; }
+.notes-shell a { color: #174cb2; text-decoration: underline; }

@@ -19,11 +19,13 @@ Local checks, Netlify preview, Apps Script integration, production smoke tests a
 
 ## Current privacy and content contract
 
-Section-editor records are **administrator-only**. The current frontend, relay and backend all enforce that restriction. Do not restore the former public editorial-board pages or publish test editor identities to satisfy an obsolete test. `/about/founding-editor/` is the intentionally public founder profile. Any future public board requires explicit approval and a coordinated frontend/backend change.
+The Chief Editor and active section editors appear in the authenticated **Editorial team** directory. Only the administrator can view account emails, issue invitations or modify staff records. The former founder and board routes lead to sign-in. The publish build excludes staff portraits and the public API excludes staff identity fields.
 
-The administrator can manage invitations/access, review summaries, paper metadata, blog/news, approved public settings and selected page copy. Section editors see only their assigned review summaries. Draft papers and blogs are absent from public responses. Page drafts retain the last published page version; archiving a managed page restores its static default.
+The administrator can manage invitations and access, review summaries, paper metadata, blog and news, public settings and selected page copy. Section editors see assigned review summaries and the team directory. Invitees activate through the link sent by the Chief Editor, with instructions at `/editor-signup`. Draft papers and blogs are absent from public responses. Page drafts retain the last published page version. Archiving a managed page restores its static default.
 
 Public content editing accepts constrained text and links, not arbitrary HTML. Blog pages provide reading, watching and sharing without a download control. Browser text selection and printing remain accessible; these interfaces are not DRM and cannot guarantee prevention of copying.
+
+See [December editorial handoff](tools/DECEMBER-2026-EDITORIAL-HANDOFF.md) for eNotes, the controlled issue proofs and Crossref upload steps.
 
 ## Public identity and fees
 
@@ -32,10 +34,6 @@ These values agree with the supplied current source; external identity, ORCID an
 | Field | Current source value |
 |---|---|
 | Publisher | CHIA TECH SOLUTIONS AND RESOURCES LIMITED, RC 1839865 |
-| Managing Editor | CHIA SHIAONDO KENNETH |
-| Public role | Founding Editor & Managing Editor |
-| Affiliation | CHIA TECH SOLUTIONS AND RESOURCES LIMITED, Nigeria |
-| ORCID | https://orcid.org/0009-0009-6434-4586 |
 | Journal correspondence | chiatechlibrary@gmail.com |
 | Standard accepted-article APC | NGN 35,000 |
 | Pioneer APC | NGN 25,000; Volumes 1 and 2 (July/August 2026), as supplied |

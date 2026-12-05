@@ -3,8 +3,7 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const publicFields = new Set([
     'issn', 'doiPrefix', 'contactEmail', 'submissionStatus', 'currentIssueLabel', 'publicAnnouncement',
-    'managingEditorName', 'managingEditorTitle', 'managingEditorAffiliation', 'managingEditorCountry',
-    'managingEditorOrcid', 'managingEditorDoi', 'managingEditorBio', 'managingEditorImageUrl', 'homeHeadline', 'homeIntroduction',
+    'homeHeadline', 'homeIntroduction',
     'standardPublicationFee', 'pioneerPublicationFee', 'pioneerFeeLabel',
     'paymentAccountName', 'paymentAccountNumber', 'paymentBank', 'paymentReceiptWhatsapp',
     'paymentReceiptEmail', 'paymentInstruction'

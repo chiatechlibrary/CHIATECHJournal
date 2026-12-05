@@ -72,7 +72,7 @@
 
           <nav class="desk-tabs" aria-label="Editorial sections">
             <button type="button" class="is-active" data-desk-tab="overview">Overview</button>
-            <button type="button" data-desk-tab="editors" data-admin-only>Private editorial board</button>
+            <button type="button" data-desk-tab="editors">Editorial team</button>
             <button type="button" data-desk-tab="papers" data-admin-only>Papers</button>
             <button type="button" data-desk-tab="blog" data-admin-only>Blog / news</button>
             <button type="button" data-desk-tab="pages" data-admin-only>Website pages</button>
@@ -92,7 +92,8 @@
             </section>
           </div>
 
-          <div class="desk-pane" data-desk-pane="editors" data-admin-only>
+          <div class="desk-pane" data-desk-pane="editors">
+            <p id="chiefEditorIdentity"></p>
             <section class="desk-section" data-admin-only>
               <div class="section-head"><div><p class="eyebrow">Protected invitation</p><h2>Invite a section editor</h2></div><p>Issue access only after written appointment acceptance and identity, affiliation, expertise, conflict and role verification.</p></div>
               <form id="staffInviteForm" class="journal-form">
@@ -122,7 +123,7 @@
                 <label>Appointment start<input name="appointment_start" type="date"></label>
                 <label>Appointment end<input name="appointment_end" type="date"></label>
                 <label>Display order<input name="sort_order" type="number" min="1" max="99" value="1"></label>
-                <label>Board visibility<select name="public_status"><option value="PRIVATE">Administrator only</option></select></label>
+                <label>Board visibility<select name="public_status"><option value="PRIVATE">Editorial team only</option></select></label>
                 <label>Account access<select name="access_status"><option value="INVITED">Invited</option><option value="ACTIVE">Active</option><option value="SUSPENDED">Suspended</option><option value="ARCHIVED">Archived</option></select></label>
                 <div class="form-actions full"><button class="btn btn-accent" type="submit">Save editor profile</button><button class="btn btn-outline" id="cancelEditorEdit" type="button">Cancel</button></div>
               </form>
@@ -130,7 +131,7 @@
 
             <section class="desk-section">
               <div class="section-head"><div><p class="eyebrow">Roster</p><h2>Section-editor status</h2></div></div>
-              <div class="table-wrap"><table><thead><tr><th>Portfolio</th><th>Editor / affiliation / ORCID</th><th>Email</th><th>Access</th><th>Visibility</th><th data-admin-only>Action</th></tr></thead><tbody id="editorRoster"><tr><td colspan="6">Sign in to view the editorial roster.</td></tr></tbody></table></div>
+              <div class="table-wrap"><table><thead><tr><th>Portfolio</th><th>Editor / affiliation</th><th data-admin-only>Email</th><th>Access</th><th data-admin-only>Action</th></tr></thead><tbody id="editorRoster"><tr><td colspan="5">Sign in to view the editorial roster.</td></tr></tbody></table></div>
             </section>
           </div>
 
@@ -199,7 +200,7 @@
           </div>
 
           <div class="desk-pane" data-desk-pane="pages" data-admin-only>
-            <section class="desk-section"><div class="section-head"><div><p class="eyebrow">Public copy management</p><h2>Update website pages</h2></div><p>Manage journal information, author guidance, discipline pages and policies. A published page replaces its default text; restoring the default does not erase your saved record. Homepage, founder and fees are managed under Journal information; papers and stories have their own tabs.</p></div>
+            <section class="desk-section"><div class="section-head"><div><p class="eyebrow">Public copy management</p><h2>Update website pages</h2></div><p>Manage author guidance, discipline pages and policies. A published page replaces its default text. Restore the default to retain the saved record while showing the built-in text. Use Journal information for the homepage and fees.</p></div>
               <form id="contentPageForm" class="journal-form">
                 <label class="full">Page<select name="path" required><option value="">Choose a page</option></select></label>
                 <label class="full">Page title<input name="title" maxlength="180" required></label>
@@ -245,7 +246,7 @@
                   <label>Receipt email<input name="payment_receipt_email" type="email" required></label>
                   <label class="full">Payment instruction<textarea name="payment_instruction" rows="4" maxlength="500" required></textarea></label>
                 </div></fieldset>
-                <div class="form-actions full"><button class="btn btn-accent" type="submit">Publish approved journal information</button><a class="btn btn-outline" href="/authors/fees/" target="_blank" rel="noopener">Preview fees page</a><a class="btn btn-outline" href="/about/founding-editor/" target="_blank" rel="noopener">Preview founding editor</a></div>
+                <div class="form-actions full"><button class="btn btn-accent" type="submit">Publish approved journal information</button><a class="btn btn-outline" href="/authors/fees/" target="_blank" rel="noopener">Preview fees page</a></div>
               </form>
             </section>
           </div>

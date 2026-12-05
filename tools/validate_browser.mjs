@@ -202,7 +202,7 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://127.0.0.1');
     if (url.pathname === '/api/editorial') return await api(request, response, url);
-    if (['/admin','/admin/','/about/editorial-board/'].includes(url.pathname)) {
+    if (['/admin','/admin/','/about/editorial-board/','/about/founding-editor/'].includes(url.pathname)) {
       response.writeHead(302, { Location: '/portal/chief-editor-login/' });
       return response.end();
     }
@@ -324,8 +324,16 @@ try {
   assert.equal(copyPrevented, false, 'Text selection remains accessible; blog exposes no download control');
   assert.equal(await page.locator('[data-protected-body] [download]').count(), 0);
 
-  await open('/about/founding-editor/', '06-founder-desktop.png');
-  await page.getByRole('heading', { name: 'CHIA SHIAONDO KENNETH', exact: true }).waitFor();
+  await page.goto(`${base}/about/founding-editor/`);
+  await page.getByRole('button', { name: 'Sign in securely' }).waitFor();
+  assert.equal(await page.getByText('CHIA SHIAONDO KENNETH', { exact: true }).count(), 0);
+  await open('/enotes/schools/series-circuits/', '06-enotes-desktop.png');
+  await page.getByRole('heading', { name: 'Series circuits', exact: true }).waitFor();
+  assert.equal(await page.locator('article figure svg').count(), 1);
+  assert.equal(await page.locator('[download]').count(), 0);
+  await page.goto(`${base}/portal/editor-access/`);
+  await page.getByText('This invitation link is incomplete.', { exact: false }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Activate secure account' }).isDisabled(), true);
 
   const adminResponse = await page.goto(`${base}/admin`, { waitUntil: 'networkidle' });
   assert.equal(adminResponse.status(), 200, '/admin redirect did not reach the sign-in page');
@@ -337,7 +345,7 @@ try {
   await page.getByText('Trusted-device workday session active', { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => localStorage.getItem('chiatechEditorialToken')), 'local-browser-qa-session', 'Trusted-device choice must persist only the session reference');
   assert.equal(await page.evaluate(() => Object.values(localStorage).some(value => /password/i.test(value))), false, 'Browser storage must not contain a password');
-  await page.getByRole('button', { name: 'Private editorial board' }).click();
+  await page.getByRole('button', { name: 'Editorial team' }).click();
   await page.getByRole('button', { name: 'Send protected invitation' }).waitFor();
   await page.getByRole('button', { name: 'Papers' }).click();
   await page.getByRole('heading', { name: 'Create or update a journal paper' }).waitFor();
@@ -376,7 +384,7 @@ try {
   assert.equal(await menu.evaluate(node=>node===document.activeElement),true,'Escape must return focus to the menu');
   await mobile.close();
 
-  const routes=['/','/about/','/about/founding-editor/','/about/contact/','/authors/fees/','/authors/','/review-engine/','/articles/','/blog/','/search/','/policies/','/ethics/','/peer-review/','/submit/','/portal/','/portal/author-registration/','/portal/chief-editor-login/','/downloads/'];
+  const routes=['/','/about/','/enotes/','/enotes/colleges/voltage-dividers/','/about/contact/','/authors/fees/','/authors/','/review-engine/','/articles/','/blog/','/search/','/policies/','/ethics/','/peer-review/','/submit/','/portal/','/portal/author-registration/','/portal/chief-editor-login/','/downloads/'];
   for (const width of [1440,768,390]) {
     await page.setViewportSize({width,height:900});
     for (const route of routes) {
@@ -390,7 +398,7 @@ try {
   }
   console.log(`PASS: ${routes.length*3} desktop/tablet/phone route checks, headings, alt text and overflow.`);
   assert.deepEqual(browserErrors, [], `Browser errors:\n${browserErrors.join('\n')}`);
-  console.log('PASS: homepage, seven SETEHEM cards, paper registry/reader/citations/DOI/HTML/PDF/video actions, captions/transcript, blog reader/share and accessible text, public founder, private-board routing, administrator login/work areas, author guidance and mobile navigation passed in Chromium.');
+  console.log('PASS: paper reader, editorial privacy and invitation routes, eNotes, administrator workspace, blog reader and mobile navigation passed in Chromium.');
   console.log(`Screenshots: ${output}`);
 } finally {
   await context.close();

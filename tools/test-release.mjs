@@ -52,7 +52,13 @@ check('a supplied explanatory video still requires an accessible alternative', (
 });
 check('manifest is valid V8 JSON, not a .gs file', () => { const manifest = JSON.parse(fs.readFileSync("backend/google-apps-script/appsscript.json")); assert.equal(manifest.runtimeVersion,'V8'); assert.equal(manifest.webapp.executeAs,'USER_DEPLOYING'); });
 check('guest board request returns no identities', () => { const result = JSON.parse(c.doGet({ parameter:{ action:'editors' } }).text); assert.equal(result.ok,false); assert(!JSON.stringify(result).includes('LOCAL QA EDITOR')); });
-check('admin sees board; section editor does not', () => { assert.equal(c.getEditorialDashboard({ token:adminToken }).editors.length,1); assert.equal(c.getEditorialDashboard({ token:editorToken }).editors.length,0); });
+check('staff see directory; only administrator receives account details', () => {
+  assert.equal(c.getEditorialDashboard({ token:adminToken }).editors.length, 1);
+  const roster = c.getEditorialDashboard({ token:editorToken }).editors;
+  assert.equal(roster.length, 1);
+  assert.equal(roster[0].email, undefined);
+  assert.equal(roster[0].id, undefined);
+});
 check('unauthenticated and editor content writes are denied', () => { for (const token of ['',editorToken]) { assert.throws(() => c.saveSettings({ token, settings:{} })); assert.throws(() => c.saveContentPage({ token, path:'/about/' })); assert.throws(() => c.saveArticle({ ...h.article, token })); assert.throws(() => c.saveBlogPost({ ...h.post, token })); assert.throws(() => c.updateEditor({ token })); } });
 check('active sessions are revoked immediately on suspension and credential change', () => { h.tables.Users[1].status='SUSPENDED'; assert.throws(() => c.requireSession(editorToken,['EDITOR'])); h.tables.Users[1].status='ACTIVE'; const resetToken = h.login('EDITOR'); const savedSalt = h.tables.Users[1].salt; h.tables.Users[1].salt='changed'; assert.throws(() => c.requireSession(resetToken,['EDITOR'])); h.tables.Users[1].salt=savedSalt; });
 check('standard and trusted Administrator sessions have bounded server-side lifetimes', () => {
@@ -82,7 +88,11 @@ check('sessions expire on either absolute or idle deadline', () => {
   h.tables.Sessions.push(expired);
   assert.throws(() => c.requireSession('expired',['ADMIN']));
 });
-check('unassigned founder DOI is absent; ORCID checksum validated', () => { assert.equal(c.publicProfile().managingEditorDoi,''); assert.equal(c.cleanOrcid('0009-0009-6434-4586'),'0009-0009-6434-4586'); assert.throws(() => c.cleanOrcid('0000-0000-0000-0000')); });
+check('public profile omits all editor identity fields and validates ORCID checksum', () => {
+  assert(!Object.keys(c.publicProfile()).some(key => key.startsWith('managingEditor')));
+  assert.equal(c.cleanOrcid('0009-0009-6434-4586'),'0009-0009-6434-4586');
+  assert.throws(() => c.cleanOrcid('0000-0000-0000-0000'));
+});
 check('dangerous Sheet formula prefixes are neutralised', () => { assert.equal(c.safeSheetValue('=IMPORTXML("https://invalid", "//x")'), '\'=IMPORTXML("https://invalid", "//x")'); assert.equal(c.safeSheetValue('+2347037689917'), "'+2347037689917"); });
 check('publication requires actual boolean confirmation, verified DOI evidence and complete metadata', () => {
   for (const value of [false, 'false', 'true', 1, null]) assert.throws(() => c.saveArticle({...h.article,token:adminToken,pdfConfirmed:value}));
