@@ -270,7 +270,7 @@ const page = await context.newPage();
 const browserErrors = [];
 page.on('pageerror', error => browserErrors.push(`pageerror: ${error.message}`));
 page.on('console', message => {
-  if (message.type() === 'error') browserErrors.push(`console: ${message.text()}`);
+  if (message.type() === 'error') browserErrors.push(`console: ${message.text()} (${message.location().url})`);
 });
 
 async function open(relative, screenshot) {
