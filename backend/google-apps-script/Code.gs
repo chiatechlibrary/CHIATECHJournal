@@ -85,16 +85,16 @@ const PUBLIC_DEFAULTS = {
   submissionStatus: 'Open',
   currentIssueLabel: 'Volume 1, Issue 2 · Pioneer Volume · August 2026 · Part 2',
   publicAnnouncement: 'Crossref member. Journal DOI 10.68232/cj and Pioneer article DOIs e001-e060 are registered with Crossref.',
-  managingEditorName: 'CHIA SHIAONDO KENNETH',
+  managingEditorName: '',
   managingEditorTitle: 'Founding Editor & Managing Editor',
   managingEditorAffiliation: 'CHIA TECH SOLUTIONS AND RESOURCES LIMITED',
   managingEditorCountry: 'Nigeria',
-  managingEditorOrcid: '0009-0009-6434-4586',
+  managingEditorOrcid: '',
   managingEditorDoi: '',
   homeHeadline: 'Research with a route to impact.',
   homeIntroduction: 'CHIATECH JOURNAL connects credible scholarship with education, technology, enterprise, policy and society through a rigorous review-first publishing pathway.',
   managingEditorBio: 'Responsible for editorial governance, appointment verification, journal strategy, research communication, production oversight and final publication control.',
-  managingEditorImageUrl: '/assets/editors/founding-publisher-managing-editor.png',
+  managingEditorImageUrl: '',
   standardPublicationFee: '35000',
   pioneerPublicationFee: '25000',
   pioneerFeeLabel: 'Pioneer Volumes 1 and 2 (July/August 2026)',
@@ -115,7 +115,7 @@ function doGet(e) {
       return json({ ok: true, databaseReady: true, service: 'CHIATECH JOURNAL editorial service', version: '2026-08-28-audited' });
     }
     if (action === 'profile') return json({ ok: true, profile: publicProfile() });
-    if (action === 'editors') return json({ ok: false, error: 'The editorial board is administrator-only.' });
+    if (action === 'editors') return json({ ok: false, error: 'Sign in to the Editorial Desk to view the team directory.' });
     if (action === 'contentPage') return json(publicContentPage(String(parameters.path || '')));
     if (action === 'articles') return json({ ok: true, articles: publicArticles() });
     if (action === 'article') return json(publicArticle(String(parameters.id || '')));
@@ -287,7 +287,7 @@ function bootstrapAdmin(email, password) {
     const salt = randomToken();
     const admin = {
       created_at: now, updated_at: now, id: randomToken(), role: 'ADMIN',
-      name: property('ADMIN_NAME') || PUBLIC_DEFAULTS.managingEditorName, email: email,
+      name: property('ADMIN_NAME') || 'Chief Editor', email: email,
       orcid: PUBLIC_DEFAULTS.managingEditorOrcid, affiliation: property('ADMIN_AFFILIATION') || PUBLIC_DEFAULTS.managingEditorAffiliation, country: PUBLIC_DEFAULTS.managingEditorCountry, public_email: PUBLIC_DEFAULTS.contactEmail,
       domain: 'All SETEHEM portfolios', public_title: 'Founding Publisher & Managing Editor',
       public_bio: '', image_url: '', profile_url: '', appointment_start: '',
@@ -398,18 +398,23 @@ function getEditorialDashboard(data) {
     return review.domain === user.domain && normaliseEmail(review.editor_email) === user.email;
   });
   const allEditors = rows(CONFIG.users).filter(function (record) { return record.role === 'EDITOR'; });
-  const visibleEditors = user.role === 'ADMIN' ? allEditors : [];
+  const settings = journalSettings(true);
   const response = {
     ok: true,
     user: { role: user.role, name: user.name, email: user.email, domain: user.domain },
     session: user.session,
-    editors: visibleEditors.map(editorForDashboard),
+    chiefEditor: { name: settings.managingEditorName, title: settings.managingEditorTitle },
+    editors: user.role === 'ADMIN' ? allEditors.map(editorForDashboard) : allEditors
+      .filter(function (record) { return record.status === 'ACTIVE'; })
+      .map(function (record) {
+        return { name: record.name, affiliation: record.affiliation, domain: record.domain, status: record.status };
+      }),
     reviews: reviews.slice(0, 80).map(reviewSummary),
     articles: user.role === 'ADMIN' ? rows(CONFIG.articles).map(articleForDashboard).sort(sortByUpdatedDescending) : [],
     blogPosts: user.role === 'ADMIN' ? rows(CONFIG.blogPosts).map(blogForDashboard).sort(sortByUpdatedDescending) : []
   };
   if (user.role === 'ADMIN') {
-    response.settings = publicProfile();
+    response.settings = settings;
     response.contentPages = rows(CONFIG.contentPages).map(contentPageForPublic);
     response.editablePages = EDITABLE_PAGES;
   }
@@ -819,18 +824,28 @@ function saveSettings(data) {
     throw serviceError('The pioneer publication fee cannot exceed the standard publication fee.');
   }
   withWriteLock(function () {
-    Object.keys(clean).forEach(function (key) { setSetting(key, clean[key], true); });
+    Object.keys(clean).forEach(function (key) { setSetting(key, clean[key], !key.startsWith('managingEditor')); });
   });
   audit(admin.email, 'UPDATE_JOURNAL_SETTINGS', 'public-profile', Object.keys(clean).join(', '));
-  return { ok: true, settings: publicProfile() };
+  return { ok: true, settings: journalSettings(true) };
 }
 
 function publicProfile() {
+  return journalSettings(false);
+}
+
+function journalSettings(includeStaff) {
   const profile = {};
-  Object.keys(PUBLIC_DEFAULTS).forEach(function (key) { profile[key] = PUBLIC_DEFAULTS[key]; });
-  rows(CONFIG.settings).filter(function (item) { return String(item.public).toUpperCase() === 'TRUE'; }).forEach(function (item) {
+  const isStaff = function (key) { return key.startsWith('managingEditor'); };
+  Object.keys(PUBLIC_DEFAULTS).forEach(function (key) {
+    if (includeStaff || !isStaff(key)) profile[key] = PUBLIC_DEFAULTS[key];
+  });
+  rows(CONFIG.settings).filter(function (item) {
+    return (includeStaff && isStaff(item.key)) || String(item.public).toUpperCase() === 'TRUE';
+  }).forEach(function (item) {
     if (Object.prototype.hasOwnProperty.call(profile, item.key) && item.value) profile[item.key] = item.value;
   });
+  if (includeStaff && !profile.managingEditorName) profile.managingEditorName = property('ADMIN_NAME') || 'Chief Editor';
   return profile;
 }
 

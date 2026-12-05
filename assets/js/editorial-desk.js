@@ -190,8 +190,17 @@
     const target = document.querySelector('#editorRoster');
     if (!target) return;
     target.innerHTML = editors.length
-      ? editors.map(editor => `<tr><td>${escapeHtml(editor.domain)}</td><td><strong>${escapeHtml(editor.name)}</strong><br><small>${escapeHtml(editor.title || '')}<br>${escapeHtml(editor.affiliation || '')}</small>${editor.orcid ? `<br><a href="https://orcid.org/${encodeURIComponent(editor.orcid)}" target="_blank" rel="noopener">ORCID ${escapeHtml(editor.orcid)}</a>` : ''}</td><td>${escapeHtml(editor.email)}</td><td><span class="status-tag ${normaliseStatus(editor.status)}">${escapeHtml(editor.status)}</span></td><td><span class="status-tag private">ADMIN ONLY</span></td>${isAdmin ? `<td class="table-actions"><button class="table-action" type="button" data-edit-editor="${escapeHtml(editor.id)}">Edit</button>${editor.status === 'INVITED' ? `<button class="table-action" type="button" data-reissue-editor="${escapeHtml(editor.id)}">New invitation</button>` : ''}</td>` : ''}</tr>`).join('')
-      : `<tr><td colspan="${isAdmin ? 6 : 5}">No section-editor accounts have been created.</td></tr>`;
+      ? editors.map(editor => {
+        const credentials = editor.orcid ? `<br><a href="https://orcid.org/${encodeURIComponent(editor.orcid)}" target="_blank" rel="noopener">ORCID ${escapeHtml(editor.orcid)}</a>` : '';
+        const invitation = editor.status === 'INVITED'
+          ? `<button class="table-action" type="button" data-reissue-editor="${escapeHtml(editor.id)}">New invitation</button>` : '';
+        return `<tr><td>${escapeHtml(editor.domain)}</td>
+          <td><strong>${escapeHtml(editor.name)}</strong><br><small>${escapeHtml(editor.affiliation)}</small>${credentials}</td>
+          ${isAdmin ? `<td>${escapeHtml(editor.email)}</td>` : ''}
+          <td><span class="status-tag ${normaliseStatus(editor.status)}">${escapeHtml(editor.status)}</span></td>
+          ${isAdmin ? `<td class="table-actions"><button class="table-action" type="button" data-edit-editor="${escapeHtml(editor.id)}">Edit</button>${invitation}</td>` : ''}</tr>`;
+      }).join('')
+      : `<tr><td colspan="${isAdmin ? 5 : 3}">No section editors are listed.</td></tr>`;
   }
 
   function renderArticles(articles = []) {
@@ -303,14 +312,14 @@
     field(settingsForm, 'public_announcement').value = settings.publicAnnouncement || 'The CHIATECH JOURNAL submission and publishing portal is open.';
     field(settingsForm, 'home_headline').value = settings.homeHeadline || 'Research with a route to impact.';
     field(settingsForm, 'home_introduction').value = settings.homeIntroduction || 'CHIATECH JOURNAL connects credible scholarship with education, technology, enterprise, policy and society through a rigorous review-first publishing pathway.';
-    field(settingsForm, 'managing_editor_name').value = settings.managingEditorName || 'CHIA SHIAONDO KENNETH';
+    field(settingsForm, 'managing_editor_name').value = settings.managingEditorName || '';
     field(settingsForm, 'managing_editor_title').value = settings.managingEditorTitle || 'Founding Editor & Managing Editor';
     field(settingsForm, 'managing_editor_affiliation').value = settings.managingEditorAffiliation || 'CHIA TECH SOLUTIONS AND RESOURCES LIMITED';
     field(settingsForm, 'managing_editor_country').value = settings.managingEditorCountry || 'Nigeria';
-    field(settingsForm, 'managing_editor_orcid').value = settings.managingEditorOrcid || '0009-0009-6434-4586';
+    field(settingsForm, 'managing_editor_orcid').value = settings.managingEditorOrcid || '';
     field(settingsForm, 'managing_editor_doi').value = settings.managingEditorDoi || '';
     field(settingsForm, 'managing_editor_bio').value = settings.managingEditorBio || '';
-    field(settingsForm, 'managing_editor_image_url').value = settings.managingEditorImageUrl || '/assets/editors/founding-publisher-managing-editor.png';
+    field(settingsForm, 'managing_editor_image_url').value = settings.managingEditorImageUrl || '';
     field(settingsForm, 'standard_publication_fee').value = settings.standardPublicationFee || '35000';
     field(settingsForm, 'pioneer_publication_fee').value = settings.pioneerPublicationFee || '25000';
     field(settingsForm, 'pioneer_fee_label').value = settings.pioneerFeeLabel || 'Pioneer Volumes 1 and 2 (July/August 2026)';
@@ -329,6 +338,7 @@
     adminOnly(isAdmin);
     document.querySelector('#editorialIdentity').textContent = `${response.user?.name || response.user?.email || 'Editorial user'} — ${response.user?.role || 'EDITOR'}${response.user?.domain ? ` · ${response.user.domain}` : ''}`;
     renderRoster(response.editors || []);
+    document.querySelector('#chiefEditorIdentity').textContent = [response.chiefEditor?.title, response.chiefEditor?.name].filter(Boolean).join(' — ');
     renderReviews(response.reviews || []);
     renderArticles(response.articles || []);
     renderBlog(response.blogPosts || []);

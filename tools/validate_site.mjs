@@ -73,7 +73,7 @@ for (const file of htmlFiles) {
     if (!ref.startsWith('/') || ref.startsWith('//')) continue;
     const clean = decodeURIComponent(ref.split('#')[0].split('?')[0]);
     if (!clean || clean.startsWith('/api/')) continue;
-    if (['/admin', '/admin/', '/about/editorial-board/', '/editorial/'].includes(clean)) continue;
+    if (['/admin', '/admin/', '/editor-signup', '/editor-signup/', '/about/editorial-board/', '/editorial/'].includes(clean)) continue;
     const candidate = path.join(root, clean.replace(/^\//, ''));
     let targetExists = false;
     try {
@@ -296,7 +296,6 @@ requireText(robots, 'Disallow: /api/', 'robots.txt');
 const formChecks = [
   [path.join('submit', 'index.html'), 'manuscript-submission'],
   [path.join('portal', 'author-registration', 'index.html'), 'author-registration'],
-  [path.join('portal', 'editor-registration', 'index.html'), 'editor-registration'],
   [path.join('portal', 'reviewer-registration', 'index.html'), 'reviewer-registration']
 ];
 for (const [rel, name] of formChecks) {

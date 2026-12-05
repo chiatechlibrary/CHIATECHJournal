@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loaded voltage dividers | CHIATECH JOURNAL eNotes</title>
+  <link rel="icon" href="/assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/enotes.css">
+</head>
+<body>
+  <main id="main-content" class="notes-shell">
+    <nav aria-label="Breadcrumb"><a href="/">CHIATECH JOURNAL</a> / <a href="/enotes/">eNotes</a> / Colleges</nav>
+    <article>
+      <h1>Loaded voltage dividers</h1>
+      <p>Introductory electrical engineering</p>
+      <h2>Find the unloaded output</h2>
+      <p>Connect two 10 kΩ resistors in series across an ideal 9 V source. The voltage at their junction, measured relative to the lower end, is 4.5 V when the output draws negligible current.</p>
+      <h2>Account for the load</h2>
+      <p>A 10 kΩ load from the output to ground is in parallel with the lower resistor. Their equivalent is 5 kΩ, so the output becomes 9 V × 5 kΩ ÷ (10 kΩ + 5 kΩ) = 3 V.</p>
+      <figure>
+        <svg viewBox="0 0 420 250" role="img" aria-labelledby="loaded-title">
+          <title id="loaded-title">Voltage divider with a 10 kilohm load in parallel with the lower 10 kilohm resistor</title>
+          <path d="M135 35V59 M135 101V139 M135 181V216H290V181 M290 139V115H135" fill="none" stroke="#122653" stroke-width="3"/>
+          <path d="M116 216H154 M122 223H148 M129 230H141" stroke="#122653" stroke-width="3"/>
+          <g fill="#e0edff" stroke="#122653"><rect x="124" y="59" width="22" height="42"/><rect x="124" y="139" width="22" height="42"/><rect x="279" y="139" width="22" height="42"/></g>
+          <circle cx="135" cy="115" r="5" fill="#122653"/>
+          <g fill="#122653" font-size="17"><text x="104" y="27">9 V input</text><text x="34" y="86">10 kΩ</text><text x="34" y="165">10 kΩ</text><text x="171" y="104">Output</text><text x="310" y="166">10 kΩ load</text></g>
+        </svg>
+        <figcaption>Figure 1. The lower branch includes the divider resistor and the attached load.</figcaption>
+      </figure>
+      <h2>Design check</h2>
+      <p>The unloaded divider has a Thévenin equivalent of 4.5 V in series with 5 kΩ. Substitute a 100 kΩ load and predict the output before measuring. The result is approximately 4.29 V. A high input impedance reduces loading error.</p>
+    </article>
+  </main>
+</body>
+</html>

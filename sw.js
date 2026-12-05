@@ -1,4 +1,4 @@
-const CACHE = 'chiatech-journal-v9-editorial-resilience-20260903';
+const CACHE = 'chiatech-journal-v10-editorial-privacy';
 const CORE = [
   '/', '/articles/', '/blog/', '/offline.html',
   '/assets/css/style.css', '/assets/css/launch.css',
@@ -28,6 +28,9 @@ self.addEventListener('fetch', event => {
     ['/sitemap.xml', '/feed.xml'].includes(url.pathname) ||
     url.pathname.startsWith('/editorial') ||
     url.pathname.startsWith('/about/editorial-board') ||
+    url.pathname.startsWith('/about/founding-editor') ||
+    url.pathname.startsWith('/assets/editors/') ||
+    url.pathname.startsWith('/editor-signup') ||
     pathname.startsWith("/don't push/") ||
     url.hostname === 'api.crossref.org'
   ) return;

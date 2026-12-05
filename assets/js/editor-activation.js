@@ -15,6 +15,9 @@
       const response = await window.CHIATECH_API.post({ action: 'activateEditor', inviteToken: token, password: form.password.value });
       if (!response.ok) throw new Error(response.error || 'This invitation could not be activated.');
       form.reset();
+      history.replaceState(null, '', location.pathname);
+      form.hidden = true;
+      document.querySelector('#editorSignIn').hidden = false;
       show('Your editor account is active. You may now sign in at the Editorial Desk.', 'success');
     } catch (error) { show(error.message || 'Activation could not be completed.', 'error'); }
     finally { submit.disabled = false; }

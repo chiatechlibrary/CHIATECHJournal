@@ -443,6 +443,7 @@ const sources = [
   'data',
   'disciplines',
   'ethics',
+  'enotes',
   'issues',
   'peer-review',
   'policies',
@@ -489,6 +490,9 @@ const forbiddenName =
   /^(?:~\$|\.env(?:\.|$))|\.(?:gs|key|pem|p12|log|md|py|ps1)$/i;
 
 const allowed = async source => {
+  const relative = path.relative(root, source).split(path.sep).join('/');
+  if (['assets/editors', 'about/founding-editor', 'portal/editor-registration'].includes(relative)) return false;
+
   const info =
     await fs.lstat(source);
 
@@ -562,6 +566,14 @@ for (const relative of sources) {
 await copyValidatedPublicationAssets();
 await writeIssuePages(root, output);
 await validateIssueOutput(root, output);
+
+for (const privateRoute of ['assets/editors', 'about/founding-editor', 'portal/editor-registration']) {
+  const found = await fs.access(path.join(output, privateRoute)).then(() => true, error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+  if (found) throw new Error(`Private or retired route in public build: ${privateRoute}`);
+}
 
 let files = 0;
 

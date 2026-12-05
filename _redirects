@@ -5,6 +5,13 @@
 /admin/ /portal/chief-editor-login/ 302
 /about/editorial-board /admin 302!
 /about/editorial-board/* /admin 302!
+/about/founding-editor /admin 302!
+/about/founding-editor/* /admin 302!
+/assets/editors/* /404.html 404!
+/editor-signup /portal/editor-access/ 302
+/editor-signup/ /portal/editor-access/ 302
+/portal/editor-registration /portal/editor-access/ 302!
+/portal/editor-registration/* /portal/editor-access/ 302!
 /editorial /admin 302!
 /editorial/* /admin 302!
 /journal / 301

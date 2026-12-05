@@ -112,14 +112,14 @@ After deploying the new Apps Script version and the current Netlify site:
 6. On the Chief Editor's controlled device only, sign out, select the trusted-device choice, sign in again and confirm the desk reports a trusted-device workday session. Sign out, refresh the page and confirm a new sign-in is required.
 7. Edit a private draft field, confirm the five-minute warning path and browser-close/sign-out unsaved-work prompts during the controlled test, then discard the test edit or save it only as a private draft.
 8. Save approved settings, sign out, sign in again and confirm persistence.
-9. Verify the public fee and founding-editor pages update; section-editor records remain private.
+9. Verify that the public fee page updates, the former founder route redirects to sign-in and the public profile response has no editor identity fields. Sign in with an active section-editor account and verify that only the team directory and assigned review summaries are available.
 10. Inspect Apps Script Executions and Netlify Function logs for errors without copying confidential request content.
 
 ## Editor profile workflow
 
 1. Verify written appointment acceptance, identity, expertise, affiliation, conflict declaration, role and portrait/profile permission.
 2. Invite the editor from `/admin`; the one-use activation link expires in seven days.
-3. The editor chooses a private password of at least 12 characters.
+3. The editor follows the token-bearing link in their invitation and chooses a private password of at least 12 characters. `/editor-signup` provides the instructions. The editor signs in at `/admin` once activation succeeds.
 4. The administrator edits the profile, including a separate public contact email and ORCID iD.
 5. Keep the profile private. Public-contact fields are retained for internal administration and do not grant consent for publication.
 6. Verify the profile inside the administrator desk. The current release forces section-editor profiles to PRIVATE; no public profile publication is available.
