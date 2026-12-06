@@ -75,6 +75,7 @@
             <button type="button" data-desk-tab="editors">Editorial team</button>
             <button type="button" data-desk-tab="papers" data-admin-only>Papers</button>
             <button type="button" data-desk-tab="blog" data-admin-only>Blog / news</button>
+            <button type="button" data-desk-tab="secretary" data-admin-only>Publication secretary</button>
             <button type="button" data-desk-tab="pages" data-admin-only>Website pages</button>
             <button type="button" data-desk-tab="settings" data-admin-only>Journal information</button>
           </nav>
@@ -137,7 +138,7 @@
 
           <div class="desk-pane" data-desk-pane="papers" data-admin-only>
             <section class="desk-section">
-              <div class="section-head"><div><p class="eyebrow">Version-of-record control</p><h2>Create or update a journal paper</h2></div><p>Save incomplete work as a draft. Publish only after documented acceptance, copyediting, author proof approval, accessibility review, release of matching HTML and PDF full text, approval of the complimentary explanatory video, and final Crossref verification of the registered article DOI. Proposed DOI records remain private drafts.</p></div>
+              <div class="section-head"><div><p class="eyebrow">Version-of-record control</p><h2>Create or update a journal paper</h2></div><p>Save incomplete work as a draft. Publish only after documented acceptance, copyediting, author proof approval, accessibility review, release of matching HTML and PDF full text, approval of any supplied complimentary explanatory video, and final Crossref verification of the registered article DOI. Proposed DOI records remain private drafts.</p></div>
               <form id="articlePublishForm" class="journal-form admin-content-form">
                 <label>Stable article ID<input name="article_id" pattern="[a-z0-9-]+" required><small>Lowercase letters, numbers and hyphens. It becomes the permanent public record key.</small></label>
                 <label>Article type<input name="article_type" value="Original research" required></label>
@@ -174,6 +175,18 @@
             <section class="desk-section"><div class="section-head"><div><p class="eyebrow">Paper registry</p><h2>Draft, published and archived records</h2></div></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Portfolio</th><th>Status</th><th>Published</th><th>Actions</th></tr></thead><tbody id="publicationRegistry"><tr><td colspan="6">Sign in to view paper records.</td></tr></tbody></table></div></section>
           </div>
 
+          <div class="desk-pane" data-desk-pane="secretary" data-admin-only>
+            <section class="desk-section journal-form">
+              <h2 class="full">Publication secretary</h2>
+              <label>Assignment<select id="secretaryMode"><option value="research">Research and editorial questions</option><option value="blog">Prepare blog fields</option><option value="papers">Prepare paper fields</option></select></label>
+              <label class="full">Public research brief<textarea id="secretaryBrief" maxlength="12000" rows="4" placeholder="Specify the topic, primary sources, audience and questions."></textarea><small>This brief goes to OpenAI for live web research. Use public material cleared for external processing.</small></label>
+              <div class="form-actions full"><button type="button" id="secretaryRun" class="btn btn-accent">Research brief</button><button type="button" id="secretaryDaily" class="btn btn-secondary">Read daily recommendations</button><button type="button" id="secretaryAudit" class="btn btn-secondary">Compare repository papers</button></div>
+              <p id="secretaryStatus" class="full" role="status"></p><pre class="secretary-output full" id="secretaryOutput"></pre><ul id="secretarySources" class="full"></ul>
+              <label id="secretaryRecordLabel" hidden>Repository paper<select id="secretaryRecord"></select></label>
+              <button type="button" id="secretaryApply" hidden>Copy reviewed proposal into form</button>
+            </section>
+            <section class="desk-section journal-form" id="secretaryMedia"><h2 class="full">Summary media</h2><label class="full">Public title<input maxlength="200"></label><label class="full">Reviewed on-screen captions<textarea rows="5" maxlength="1500"></textarea><small>Use one paragraph per slide. The video uses silent, timed captions.</small></label><div class="form-actions full"><button type="button" class="btn btn-secondary" data-export="png">Create PNG</button><button type="button" class="btn btn-secondary" data-export="video">Create summary video</button></div><p role="status"></p><video class="full" hidden controls></video><a hidden download>Download reviewed media file</a></section>
+          </div>
           <div class="desk-pane" data-desk-pane="blog" data-admin-only>
             <section class="desk-section">
               <div class="section-head"><div><p class="eyebrow">Reader media</p><h2>Create or update a blog, article or news item</h2></div><p>Blog content is displayed for reading, watching and sharing. The public page does not provide a copy or download action and states the applicable reuse restriction.</p></div>
@@ -260,6 +273,8 @@
   <script src="/assets/js/api-client.js"></script>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/content-format.js"></script>
+  <script src="/assets/js/secretary.js"></script>
+  <script src="/assets/js/secretary-media.js"></script>
   <script src="/assets/js/editorial-desk.js"></script>
 </body>
 </html>

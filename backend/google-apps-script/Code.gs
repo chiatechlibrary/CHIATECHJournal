@@ -140,6 +140,7 @@ function doPost(e) {
     if (action === 'renewSession') return json(renewSession(data));
     if (action === 'activateEditor') return json(activateEditor(data));
     if (action === 'recordReview') return json(recordReview(data));
+    if (['secretaryResearch', 'secretaryPoll', 'secretaryDaily'].indexOf(action) >= 0) return json(secretaryRequest(data));
     if (action === 'getEditorialDashboard') return json(getEditorialDashboard(data));
     if (action === 'createEditor') return json(createEditor(data));
     if (action === 'reissueEditorInvite') return json(reissueEditorInvite(data));

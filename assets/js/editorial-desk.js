@@ -331,6 +331,9 @@
     field(settingsForm, 'payment_instruction').value = settings.paymentInstruction || 'Pay only after written acceptance and an official invoice. Payment does not influence editorial or peer-review decisions.';
   }
 
+  window.setupPublicationSecretary?.({api, articleForm, blogForm, setAuthors, activatePane,
+    articles: () => articleCache, active: () => isAdmin && !sessionExpired && !desk.hidden,
+    sessionToken: token});
   async function loadDesk(successMessage = '') {
     const response = await api({ action: 'getEditorialDashboard' });
     if (!response.ok) throw new Error(response.error || response.message || 'Your editorial session has ended.');
@@ -716,6 +719,7 @@
       const response = await api({ action: 'logout' });
       if (!response.ok) throw new Error(response.error || 'The service did not confirm sign-out.');
       clearStoredToken();
+      window.location.reload();
       sessionState = null;
       sessionExpired = false;
       markAllClean();

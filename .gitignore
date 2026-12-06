@@ -43,6 +43,13 @@
 *.pem
 *.key
 *.p12
+.clasprc.json
+.clasp.json
+.netrc
+client_secret*.json
+*service-account*.json
+service_account*.json
+credentials.json
 *.pfx
 *.crt
 

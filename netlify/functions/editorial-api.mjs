@@ -92,6 +92,7 @@ export async function handler(event) {
   catch (_) { return response(400, { ok: false, error: 'Send a valid JSON editorial request.' }); }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return response(400, { ok: false, error: 'Send an editorial request object.' });
   const postActions = new Set(['login', 'logout', 'renewSession', 'activateEditor', 'recordReview', 'getEditorialDashboard', 'createEditor', 'reissueEditorInvite', 'updateEditor', 'publishArticle', 'saveArticle', 'setArticleStatus', 'saveBlogPost', 'importBlogBotDraft', 'setBlogPostStatus', 'saveSettings', 'saveContentPage']);
+  for (const action of ['secretaryResearch', 'secretaryPoll', 'secretaryDaily']) postActions.add(action);
   if (!postActions.has(payload.action)) return response(400, { ok: false, error: 'Unsupported editorial action.' });
   return forwardToUpstream(upstream, {
     method: 'POST',
